@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -4466,7 +4466,7 @@ body:not(.is-admin) #chatEditBtn { display: none; }
     <button id="bgmNext" type="button" aria-label="下一首">›</button>
   </div>
   <div id="bgmList" class="bgm-list"></div>
-  <p class="bgm-panel__note">七首 · 自动循环</p>
+  <p class="bgm-panel__note">六首 · 自动循环</p>
 </div>
 
 <main>
@@ -5165,6 +5165,12 @@ window.SYLCLA = (function () {
   'use strict';
 
   const S = window.SYLCLA;
+  const CLOUD_API = 'https://ptnztkbpxpopfgedgiob.supabase.co/functions/v1/sylcla-api';
+  const API_BASE = window.SYLCLA_API_BASE || (
+    location.port === '4173' || location.hostname === '127.0.0.1' || location.hostname === 'localhost'
+      ? ''
+      : CLOUD_API
+  );
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
@@ -5258,6 +5264,22 @@ window.SYLCLA = (function () {
       .map((s) => s.trim())
       .filter(Boolean)
       .slice(0, 8);
+  }
+
+  async function uploadImageData(dataUrl) {
+    if (!API_BASE || !dataUrl || !String(dataUrl).startsWith('data:image/')) return dataUrl;
+    try {
+      const res = await fetch(`${API_BASE}/upload`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-sylcla-password': ADMIN_PASSWORD },
+        body: JSON.stringify({ dataUrl })
+      });
+      if (!res.ok) return dataUrl;
+      const payload = await res.json();
+      return payload.url || dataUrl;
+    } catch (e) {
+      return dataUrl;
+    }
   }
 
   function compressImage(file, max, quality) {
@@ -5412,7 +5434,7 @@ window.SYLCLA = (function () {
   async function pushServerData() {
     if (!state.admin || !serverAvailable()) return;
     try {
-      const res = await fetch('/api/data', {
+      const res = await fetch(`${API_BASE}/data`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -5435,7 +5457,7 @@ window.SYLCLA = (function () {
         await pushServerData();
         if (state.serverHasData) localStorage.removeItem('sylcla.pendingServerSeed');
       }
-      const res = await fetch('/api/data', {
+      const res = await fetch(`${API_BASE}/data`, {
         cache: 'no-store',
         headers: state.admin ? { 'x-sylcla-password': ADMIN_PASSWORD } : {}
       });
@@ -5642,7 +5664,6 @@ window.SYLCLA = (function () {
   /* ══════════════════ 背景音乐 ══════════════════ */
 
   const BGM_TRACKS = [
-    { title: 'Valse Sentimentale No. 2', artist: 'Eric Christian', src: 'assets/audio/valse-sentimentale-no-2.mp3' },
     { title: '不设防禁区', artist: '恋与深空', src: 'assets/audio/budang-fang-jinqu.mp3' },
     { title: 'French Movie Waltz', artist: 'Relivka', src: 'assets/audio/french-movie-waltz.mp3' },
     { title: '灰绣球', artist: 'M3mo / Zy', src: 'assets/audio/hui-xiu-qiu.mp3' },
@@ -5650,7 +5671,7 @@ window.SYLCLA = (function () {
     { title: 'Forever', artist: 'The Little Dippers', src: 'assets/audio/forever.mp3' },
     { title: "Trees don't speak", artist: 'Luis Berra', src: 'assets/audio/trees-dont-speak.mp3' }
   ];
-  const BGM_VERSION = '20261107-valse';
+  const BGM_VERSION = '20261208-supabase';
 
   function readBgmIndex() {
     try {
@@ -6783,8 +6804,9 @@ window.SYLCLA = (function () {
         if (!picked) return;
         try {
           const dataUrl = await compressImage(picked);
-          hidden.value = dataUrl;
-          renderPreview(dataUrl);
+          const stored = await uploadImageData(dataUrl);
+          hidden.value = stored;
+          renderPreview(stored);
         } catch (e) {
           toast('照片读取失败，换一张试试');
         }
@@ -6840,7 +6862,8 @@ window.SYLCLA = (function () {
             const files = Array.from(picker.files || []).slice(0, 9 - images.length);
             for (const file of files) {
               try {
-                images.push(await compressImage(file, 1000));
+                const dataUrl = await compressImage(file, 1000);
+                images.push(await uploadImageData(dataUrl));
               } catch (e) { toast('图片读取失败，换一张试试'); }
             }
             sync();
@@ -7256,7 +7279,7 @@ window.SYLCLA = (function () {
   const AI_DEFAULT = {
     preset: 'deepseek',
     mode: 'vision',
-    base: '/api/ai/v1',
+    base: `${API_BASE}/ai/v1`,
     model: 'deepseek-chat',
     key: 'proxy'
   };
@@ -7394,6 +7417,7 @@ window.SYLCLA = (function () {
           signal: controller.signal,
           headers: {
             'Content-Type': 'application/json',
+            'x-sylcla-password': ADMIN_PASSWORD,
             'Authorization': `Bearer ${cfg.key}`
           },
           body: JSON.stringify({
@@ -7459,6 +7483,7 @@ window.SYLCLA = (function () {
         signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
+          'x-sylcla-password': ADMIN_PASSWORD,
           'Authorization': `Bearer ${cfg.key}`
         },
         body: JSON.stringify({
@@ -8882,7 +8907,7 @@ window.SYLCLA = (function () {
         if (!confirm('导入会覆盖当前浏览器里的数据，确定吗？')) { imp.value = ''; return; }
         try { localStorage.setItem('sylcla.backup.before-import', localStorage.getItem('sylcla.data.v1') || ''); } catch (e) {}
         localStorage.setItem('sylcla.data.v1', JSON.stringify(parsed));
-        fetch('/api/data', {
+        fetch(`${API_BASE}/data`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json', 'x-sylcla-password': '20240715' },
           body: JSON.stringify({ data: parsed })
