@@ -4395,6 +4395,67 @@ html[data-theme="day"] .whisper-card__private { color: #7a5c60 !important; }
 @media (max-width: 760px) {
   #themeBtn { display: inline-flex !important; padding-inline: .5rem; }
 }
+/* 更柔和、偏暖的白天色调 */
+html[data-theme="day"] {
+  --bg: #f5ece5;
+  --bg-2: #faf3ed;
+  --bg-3: #f1e2db;
+  --bone: #2b1d1a;
+  --dim: #5f4b47;
+  --faint: #8a736d;
+  --red-ash: #a33a44;
+  --line: rgba(150, 55, 60, .22);
+  --line-soft: rgba(70, 45, 40, .12);
+}
+html[data-theme="day"] body {
+  background:
+    radial-gradient(ellipse 80% 55% at 15% 0%, rgba(255, 250, 243, .9), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 90% 15%, rgba(235, 190, 185, .35), transparent 70%),
+    linear-gradient(145deg, #f7efe8 0%, #f2e4dd 52%, #ead2ce 100%) !important;
+  background-attachment: fixed;
+  color: #2b1d1a !important;
+}
+html[data-theme="day"] .nav {
+  background: rgba(247, 238, 231, .9) !important;
+  box-shadow: 0 12px 38px rgba(95, 55, 45, .08);
+}
+html[data-theme="day"] .nav__mobile { background: rgba(248, 240, 233, .97) !important; }
+html[data-theme="day"] .dossier,
+html[data-theme="day"] .moment,
+html[data-theme="day"] .space-card,
+html[data-theme="day"] .call-row,
+html[data-theme="day"] .record,
+html[data-theme="day"] .whisper-card,
+html[data-theme="day"] .anniv-card {
+  background: rgba(252, 246, 240, .7) !important;
+  box-shadow: 0 14px 34px rgba(100, 60, 50, .055);
+}
+html[data-theme="day"] .modal__panel,
+html[data-theme="day"] .reader__panel,
+html[data-theme="day"] .chat-panel,
+html[data-theme="day"] .bgm-panel,
+html[data-theme="day"] .gate__panel {
+  background: #f8efe8 !important;
+  box-shadow: 0 24px 70px rgba(90, 50, 42, .14);
+}
+html[data-theme="day"] .modal__panel input,
+html[data-theme="day"] .modal__panel textarea,
+html[data-theme="day"] .modal__panel select,
+html[data-theme="day"] .chat-import input,
+html[data-theme="day"] .chat-import select { background: #fbf5ee !important; }
+html[data-theme="day"] .chat-panel__body { background: #f4e9e2 !important; }
+html[data-theme="day"] .chat-bubble--him { background: #fbf4ee !important; }
+html[data-theme="day"] .footer { background: rgba(246, 237, 230, .82) !important; }
+html[data-theme="day"] .site-embers { opacity: .2; }
+html[data-theme="day"] .hero__title-cn {
+  background: linear-gradient(180deg, #4b1017 0%, #8d1c27 52%, #b52c3a 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+html[data-theme="day"] .hero__title::before { opacity: .22; }
 </style>
 <script>
 try {
