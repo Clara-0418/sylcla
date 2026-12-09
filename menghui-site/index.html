@@ -4612,7 +4612,18 @@ body:not(.is-admin) [data-world-edit] { display: none !important; }
 .timeline-node::before { content: ''; position: absolute; left: 50%; width: 1px; z-index: 1; }
 .timeline-node--clara::before { bottom: 50%; height: 24px; background: rgba(242, 236, 232, .58); }
 .timeline-node--sylus::before { top: 50%; height: 24px; background: rgba(224, 22, 43, .55); }
-.timeline-card { position: absolute; left: 0; right: 0; z-index: 2; padding: .85rem .9rem; border: 1px solid var(--line-soft); background: rgba(8, 5, 6, .76); }
+.timeline-card { position: absolute; left: 0; right: 0; z-index: 2; padding: .85rem 1.7rem .85rem .9rem; border: 1px solid var(--line-soft); background: rgba(8, 5, 6, .76); cursor: pointer; }
+.timeline-card__toggle { position: absolute; top: .5rem; right: .55rem; color: var(--red-ash); font-family: var(--latin); font-size: .95rem; line-height: 1; opacity: .8; }
+.timeline-card__date, .timeline-card__desc, .timeline-card__branch { display: none; }
+.timeline-card.is-open { z-index: 4; }
+.timeline-card.is-open .timeline-card__date,
+.timeline-card.is-open .timeline-card__desc,
+.timeline-card.is-open .timeline-card__branch { display: block; }
+.timeline-card.is-open .timeline-card__desc { overflow-x: auto; white-space: nowrap; padding-bottom: .25rem; scrollbar-width: thin; }
+.timeline-card.is-open .timeline-card__title { margin-bottom: .35rem; }
+.timeline-card__desc::-webkit-scrollbar { height: 4px; }
+.timeline-card__desc::-webkit-scrollbar-thumb { background: var(--line); }
+.timeline-card:focus-visible { outline: 1px solid var(--red); outline-offset: 3px; }
 .timeline-node--clara .timeline-card { bottom: calc(50% + 24px); border-color: rgba(242, 236, 232, .26); }
 .timeline-node--sylus .timeline-card { top: calc(50% + 24px); border-color: rgba(224, 22, 43, .36); }
 .timeline-card__date { margin: 0 0 .3rem; font-family: var(--latin); font-size: .56rem; letter-spacing: .16em; color: var(--red-ash); }
@@ -6763,10 +6774,24 @@ window.SYLCLA = (function () {
         const branch = node.branch === 'sylus' ? 'sylus' : 'clara';
         const item = el('div', `timeline-node timeline-node--${branch}`);
         const card = el('div', 'timeline-card');
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-expanded', 'false');
+        card.appendChild(el('span', 'timeline-card__toggle', '＋'));
         card.appendChild(el('p', 'timeline-card__date', node.date || '—'));
         if (node.title) card.appendChild(el('h4', 'timeline-card__title', node.title));
         if (node.desc) card.appendChild(el('p', 'timeline-card__desc', node.desc));
         card.appendChild(el('span', 'timeline-card__branch', branch === 'clara' ? '纯宝' : '秦彻'));
+        const toggle = () => {
+          const open = card.classList.toggle('is-open');
+          card.setAttribute('aria-expanded', open ? 'true' : 'false');
+          const icon = card.querySelector('.timeline-card__toggle');
+          if (icon) icon.textContent = open ? '−' : '＋';
+        };
+        card.addEventListener('click', toggle);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
         item.appendChild(card);
         item.appendChild(el('i', 'timeline-dot'));
         track.appendChild(item);
