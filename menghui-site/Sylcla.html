@@ -4141,7 +4141,7 @@ body:not(.is-admin) #chatDelete {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
   opacity: .65;
 }
@@ -4446,7 +4446,8 @@ html[data-theme="day"] .chat-import select { background: #fbf5ee !important; }
 html[data-theme="day"] .chat-panel__body { background: #f4e9e2 !important; }
 html[data-theme="day"] .chat-bubble--him { background: #fbf4ee !important; }
 html[data-theme="day"] .footer { background: rgba(246, 237, 230, .82) !important; }
-html[data-theme="day"] .site-embers { opacity: .2; }
+html[data-theme="day"] .site-embers { opacity: .68; }
+html[data-theme="day"] .hero__embers { opacity: .62; }
 html[data-theme="day"] .hero__title-cn {
   background: linear-gradient(180deg, #4b1017 0%, #8d1c27 52%, #b52c3a 100%) !important;
   -webkit-background-clip: text !important;
@@ -8880,7 +8881,8 @@ window.SYLCLA = (function () {
 
     function draw(t) {
       ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'lighter';
+      const isDay = document.documentElement.dataset.theme === 'day';
+      ctx.globalCompositeOperation = isDay ? 'source-over' : 'lighter';
       particles.forEach((p) => {
         p.y -= p.vy;
         p.x += p.vx + Math.sin(t * 0.0006 + p.ph) * 0.16;
@@ -8888,7 +8890,7 @@ window.SYLCLA = (function () {
         const fade = Math.max(0, 1 - Math.abs(p.y / h - 0.55) * 1.5);
         const alpha = p.a * fade;
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 7);
-        g.addColorStop(0, `rgba(255, 86, 104, ${alpha})`);
+        g.addColorStop(0, isDay ? `rgba(170, 18, 42, ${Math.min(1, alpha * 2.2)})` : `rgba(255, 86, 104, ${alpha})`);
         g.addColorStop(0.4, `rgba(224, 22, 43, ${alpha * 0.55})`);
         g.addColorStop(1, 'rgba(224, 22, 43, 0)');
         ctx.fillStyle = g;
@@ -8948,7 +8950,8 @@ window.SYLCLA = (function () {
 
     function draw(t) {
       ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'lighter';
+      const isDay = document.documentElement.dataset.theme === 'day';
+      ctx.globalCompositeOperation = isDay ? 'source-over' : 'lighter';
       particles.forEach((p) => {
         p.y -= p.vy;
         p.x += p.vx + Math.sin(t * 0.0005 + p.ph) * 0.12;
@@ -8956,7 +8959,7 @@ window.SYLCLA = (function () {
         const fade = Math.max(0, 1 - Math.abs(p.y / h - 0.5) * 1.4);
         const alpha = p.a * fade;
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 12);
-        g.addColorStop(0, `rgba(255, 92, 108, ${alpha})`);
+        g.addColorStop(0, isDay ? `rgba(175, 18, 42, ${Math.min(1, alpha * 2.2)})` : `rgba(255, 92, 108, ${alpha})`);
         g.addColorStop(0.35, `rgba(224, 22, 43, ${alpha * 0.5})`);
         g.addColorStop(1, 'rgba(224, 22, 43, 0)');
         ctx.fillStyle = g;
