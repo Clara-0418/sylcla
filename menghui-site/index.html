@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -4276,6 +4276,131 @@ body:not(.is-admin) #chatEditBtn { display: none; }
 .multi-photo-add { cursor: pointer; color: var(--red-ash); font-size: 1.4rem; }
 .multi-photo-add:hover { border-color: var(--red); color: var(--bone); }
 </style>
+<style>
+/* ══════════ 白天模式 ══════════ */
+html[data-theme="day"] {
+  --bg: #fff9f8;
+  --bg-2: #ffffff;
+  --bg-3: #fff0f0;
+  --bone: #1b1113;
+  --dim: #5a4548;
+  --faint: #80686b;
+  --red-ash: #a11224;
+  --line: rgba(190, 20, 40, .24);
+  --line-soft: rgba(40, 20, 24, .13);
+}
+html[data-theme="day"] body {
+  background: linear-gradient(135deg, #ffffff 0%, #fff8f7 42%, #ffe1e1 100%);
+  background-attachment: fixed;
+  color: var(--bone);
+}
+html[data-theme="day"] .nav {
+  background: rgba(255, 250, 249, .94) !important;
+  border-bottom-color: rgba(190, 20, 40, .18) !important;
+  box-shadow: 0 10px 40px rgba(120, 40, 45, .08);
+}
+html[data-theme="day"] .nav__links a,
+html[data-theme="day"] .nav__logo-cn,
+html[data-theme="day"] .nav__logo-en,
+html[data-theme="day"] .nav__ghost,
+html[data-theme="day"] .nav__btn { color: #3a2427 !important; }
+html[data-theme="day"] .nav__ghost { border-color: transparent; }
+html[data-theme="day"] .nav__ghost:hover { border-color: var(--line); color: var(--red-deep) !important; }
+html[data-theme="day"] .nav__mobile { background: rgba(255, 250, 249, .98) !important; border-color: var(--line) !important; }
+html[data-theme="day"] .nav__burger span { background: #3a2427; }
+html[data-theme="day"] .page__desc,
+html[data-theme="day"] .hero__tag,
+html[data-theme="day"] .hero__en,
+html[data-theme="day"] .hero__eyebrow,
+html[data-theme="day"] .hero__stat-label,
+html[data-theme="day"] .hero__side,
+html[data-theme="day"] .sec-head__desc,
+html[data-theme="day"] .records__bar,
+html[data-theme="day"] .record__meta,
+html[data-theme="day"] .record__excerpt,
+html[data-theme="day"] .call-row__note,
+html[data-theme="day"] .call-row__date,
+html[data-theme="day"] .call-row__dur,
+html[data-theme="day"] .space-card__meta,
+html[data-theme="day"] .space-card__text,
+html[data-theme="day"] .moment__text,
+html[data-theme="day"] .moment__ym,
+html[data-theme="day"] .moment__weekday,
+html[data-theme="day"] .dossier__desc,
+html[data-theme="day"] .dossier__section p,
+html[data-theme="day"] .dossier__fact dd,
+html[data-theme="day"] .footer__tag,
+html[data-theme="day"] .footer__links a,
+html[data-theme="day"] .footer__copy,
+html[data-theme="day"] .empty__desc,
+html[data-theme="day"] .empty__en,
+html[data-theme="day"] .reader__body,
+html[data-theme="day"] .reader__meta,
+html[data-theme="day"] .reader__kicker,
+html[data-theme="day"] .whisper-card__text { color: #4a3437 !important; }
+html[data-theme="day"] .dossier,
+html[data-theme="day"] .moment,
+html[data-theme="day"] .space-card,
+html[data-theme="day"] .call-row,
+html[data-theme="day"] .record,
+html[data-theme="day"] .whisper-card,
+html[data-theme="day"] .anniv-card {
+  background: rgba(255, 255, 255, .8) !important;
+  border-color: rgba(190, 20, 40, .18) !important;
+  box-shadow: 0 12px 32px rgba(120, 40, 45, .06);
+}
+html[data-theme="day"] .dossier__photo,
+html[data-theme="day"] .photo-preview,
+html[data-theme="day"] .multi-photo-item,
+html[data-theme="day"] .multi-photo-add { background: #fbeeee !important; border-color: var(--line) !important; }
+html[data-theme="day"] .modal__panel,
+html[data-theme="day"] .reader__panel,
+html[data-theme="day"] .chat-panel,
+html[data-theme="day"] .bgm-panel,
+html[data-theme="day"] .gate__panel {
+  background: #fffaf9 !important;
+  color: var(--bone) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 24px 80px rgba(100, 30, 35, .16);
+}
+html[data-theme="day"] .modal__panel input,
+html[data-theme="day"] .modal__panel textarea,
+html[data-theme="day"] .modal__panel select,
+html[data-theme="day"] .reader__panel input,
+html[data-theme="day"] .chat-import input,
+html[data-theme="day"] .chat-import select { background: #fff !important; color: #1b1113 !important; border-color: var(--line) !important; }
+html[data-theme="day"] .chat-panel__head { background: linear-gradient(180deg, #fff0f0, transparent) !important; border-color: var(--line) !important; }
+html[data-theme="day"] .chat-panel__body { background: #fff7f6 !important; }
+html[data-theme="day"] .chat-date { color: #7a5c60 !important; }
+html[data-theme="day"] .chat-bubble--him { background: #fff !important; color: #1b1113 !important; border-color: rgba(80, 40, 45, .14) !important; }
+html[data-theme="day"] .chat-bubble--me { background: var(--red) !important; color: #fff !important; }
+html[data-theme="day"] .chat-lock { background: rgba(255, 248, 247, .9) !important; }
+html[data-theme="day"] .bgm-panel__head,
+html[data-theme="day"] .bgm-panel__now { background: transparent !important; border-color: var(--line) !important; }
+html[data-theme="day"] .bgm-item { border-color: var(--line) !important; color: #3a2427 !important; }
+html[data-theme="day"] .footer { background: rgba(255, 248, 247, .88) !important; border-color: var(--line) !important; }
+html[data-theme="day"] .site-embers { opacity: .28; }
+html[data-theme="day"] .reader__backdrop,
+html[data-theme="day"] .modal__backdrop { background: rgba(40, 20, 24, .35) !important; }
+html[data-theme="day"] .card-act,
+html[data-theme="day"] .reader__delete,
+html[data-theme="day"] .footer__data button,
+html[data-theme="day"] .footer__import { color: #5a4548 !important; border-color: var(--line) !important; }
+html[data-theme="day"] .btn--line { color: #3a2427 !important; border-color: rgba(190, 20, 40, .4) !important; }
+html[data-theme="day"] .whisper-card__date,
+html[data-theme="day"] .whisper-card__private { color: #7a5c60 !important; }
+@media (max-width: 900px) {
+  #themeBtn { display: inline-flex !important; font-size: .6rem; letter-spacing: .06em; }
+}
+@media (max-width: 760px) {
+  #themeBtn { display: inline-flex !important; padding-inline: .5rem; }
+}
+</style>
+<script>
+try {
+  if (localStorage.getItem('sylcla.theme') === 'day') document.documentElement.dataset.theme = 'day';
+} catch (e) { /* ignore */ }
+</script>
 </head>
 <body class="is-locked">
 <canvas id="siteEmbers" class="site-embers" aria-hidden="true"></canvas>
@@ -4420,6 +4545,7 @@ body:not(.is-admin) #chatEditBtn { display: none; }
     <a href="#/whispers" data-route="whispers">碎碎念</a>
   </nav>
   <div class="nav__actions">
+    <button id="themeBtn" class="nav__ghost" type="button" title="切换白天/黑夜模式">☀ 日间</button>
     <button id="bgmBtn" class="nav__ghost" type="button" title="背景音乐">BGM</button>
     <button id="modeBtn" class="nav__ghost" type="button" title="管理模式">访客</button>
     <button id="replaySplash" class="nav__ghost" type="button" title="重看开屏">开屏</button>
@@ -8823,6 +8949,34 @@ window.SYLCLA = (function () {
 
   /* ══════════════════ 启动 ══════════════════ */
 
+  function applyTheme(mode) {
+    const day = mode === 'day';
+    document.documentElement.dataset.theme = day ? 'day' : '';
+    const btn = $('#themeBtn');
+    if (btn) {
+      btn.textContent = day ? '☾ 夜间' : '☀ 日间';
+      btn.title = day ? '切换到黑夜模式' : '切换到白天模式';
+      btn.setAttribute('aria-pressed', day ? 'true' : 'false');
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', day ? '#fff9f8' : '#050304');
+  }
+
+  function initTheme() {
+    let mode = 'night';
+    try { mode = localStorage.getItem('sylcla.theme') === 'day' ? 'day' : 'night'; } catch (e) { /* ignore */ }
+    applyTheme(mode);
+    const btn = $('#themeBtn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'day' ? 'night' : 'day';
+        try { localStorage.setItem('sylcla.theme', next); } catch (e) { /* ignore */ }
+        applyTheme(next);
+        toast(next === 'day' ? '白天模式' : '黑夜模式');
+      });
+    }
+  }
+
   function initHeroTimer() {
     const start = new Date(2024, 6, 15, 0, 0, 0).getTime();
     const daysEl = $('#timerDays');
@@ -8845,6 +8999,7 @@ window.SYLCLA = (function () {
 
   function init() {
     state.data = loadData();
+    initTheme();
     initRouter();
     renderAll();
     initNav();
