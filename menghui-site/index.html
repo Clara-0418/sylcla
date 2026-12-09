@@ -4578,6 +4578,98 @@ html[data-theme="day"] .gallery-card__stack { background: rgba(255, 250, 245, .8
   .gallery-head__title { font-size: clamp(3.4rem, 17vw, 5rem); }
   .gallery-card__cover { aspect-ratio: 16 / 11; }
 }
+/* ══════════ 世界观 ══════════ */
+body:not(.is-admin) [data-world-edit] { display: none !important; }
+.world-section { margin: 0 0 clamp(2.5rem, 6vh, 4.5rem); padding: clamp(1.4rem, 3vw, 2.2rem); border: 1px solid var(--line-soft); background: rgba(255, 255, 255, .018); }
+.world-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.6rem; }
+.world-title { margin: .15rem 0 .35rem; font-family: var(--latin-2); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; color: var(--bone); }
+.world-desc { margin: 0; font-size: .78rem; letter-spacing: .08em; color: var(--dim); }
+.world-empty { padding: 2.2rem .5rem 1.4rem; text-align: center; border: 1px dashed var(--line-soft); }
+.world-empty__en { margin: 0 0 .6rem; font-family: var(--latin); font-size: .6rem; letter-spacing: .3em; color: var(--red-ash); }
+.world-empty__text { max-width: 500px; margin: 0 auto; font-size: .8rem; line-height: 1.9; color: var(--dim); }
+.world-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.world-column { padding: 1.1rem 1.15rem; border: 1px solid var(--line-soft); background: rgba(255, 255, 255, .018); }
+.world-column__head { display: flex; align-items: baseline; gap: .65rem; margin-bottom: .85rem; }
+.world-column__en { margin: 0; font-family: var(--latin); font-size: .52rem; letter-spacing: .25em; color: var(--red-ash); }
+.world-column__title { margin: 0; font-size: 1.15rem; font-weight: 400; letter-spacing: .12em; color: var(--bone); }
+.world-column__empty { margin: .6rem 0 0; font-size: .74rem; color: var(--faint); }
+.world-card { padding: .85rem 0; border-top: 1px solid var(--line-soft); }
+.world-card:first-of-type { border-top: 0; }
+.world-card__kind { margin: 0 0 .25rem; font-family: var(--latin); font-size: .48rem; letter-spacing: .2em; color: var(--faint); }
+.world-card__name { margin: 0 0 .35rem; font-size: .98rem; font-weight: 400; color: var(--bone); }
+.world-card__intro { margin: 0; font-size: .77rem; line-height: 1.9; color: var(--dim); white-space: pre-wrap; }
+.world-timeline { margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid var(--line-soft); }
+.world-timeline__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.timeline-legend { display: flex; gap: 1rem; padding-bottom: .2rem; }
+.timeline-legend__item { position: relative; padding-left: .9rem; font-family: var(--latin); font-size: .54rem; letter-spacing: .16em; color: var(--dim); }
+.timeline-legend__item::before { content: ''; position: absolute; left: 0; top: 50%; width: 5px; height: 5px; border-radius: 50%; transform: translateY(-50%); }
+.timeline-legend__item--clara::before { background: #f2ece8; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+.timeline-legend__item--sylus::before { background: var(--red); }
+.world-timeline__scroll { overflow-x: auto; overflow-y: hidden; margin-top: 1rem; padding-bottom: .8rem; scrollbar-width: thin; }
+.world-timeline__track { position: relative; display: flex; align-items: center; gap: 26px; width: max-content; min-width: 100%; min-height: 370px; padding: 0 8px; }
+.world-timeline__axis { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+.timeline-node { position: relative; flex: 0 0 218px; width: 218px; height: 350px; }
+.timeline-node::before { content: ''; position: absolute; left: 50%; width: 1px; z-index: 1; }
+.timeline-node--clara::before { bottom: 50%; height: 24px; background: rgba(242, 236, 232, .58); }
+.timeline-node--sylus::before { top: 50%; height: 24px; background: rgba(224, 22, 43, .55); }
+.timeline-card { position: absolute; left: 0; right: 0; z-index: 2; padding: .85rem .9rem; border: 1px solid var(--line-soft); background: rgba(8, 5, 6, .76); }
+.timeline-node--clara .timeline-card { bottom: calc(50% + 24px); border-color: rgba(242, 236, 232, .26); }
+.timeline-node--sylus .timeline-card { top: calc(50% + 24px); border-color: rgba(224, 22, 43, .36); }
+.timeline-card__date { margin: 0 0 .3rem; font-family: var(--latin); font-size: .56rem; letter-spacing: .16em; color: var(--red-ash); }
+.timeline-card__title { margin: 0 0 .35rem; font-size: .9rem; font-weight: 400; color: var(--bone); }
+.timeline-card__desc { margin: 0; font-size: .72rem; line-height: 1.8; color: var(--dim); white-space: pre-wrap; }
+.timeline-card__branch { display: inline-block; margin-top: .55rem; font-family: var(--latin); font-size: .46rem; letter-spacing: .2em; color: var(--faint); }
+.timeline-node--clara .timeline-card__branch { color: #d8cec8; }
+.timeline-dot { position: absolute; left: 50%; top: 50%; z-index: 3; width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, -50%); }
+.timeline-node--clara .timeline-dot { background: #f2ece8; box-shadow: 0 0 0 4px rgba(242, 236, 232, .12), 0 0 14px rgba(242, 236, 232, .45); }
+.timeline-node--sylus .timeline-dot { background: var(--red); box-shadow: 0 0 0 4px rgba(224, 22, 43, .18), 0 0 14px rgba(224, 22, 43, .6); }
+/* 世界观编辑 */
+.world-editor { width: min(820px, 94vw); max-height: 90vh; overflow-y: auto; }
+.world-editor__title { margin: .2rem 0 1rem; font-size: 1.5rem; font-weight: 400; color: var(--bone); }
+.world-tabs { display: flex; gap: .3rem; border-bottom: 1px solid var(--line-soft); margin-bottom: 1rem; }
+.world-tab { padding: .55rem .9rem; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--faint); font-family: var(--serif); font-size: .78rem; letter-spacing: .1em; cursor: pointer; }
+.world-tab:hover { color: var(--bone); }
+.world-tab.is-active { color: var(--red-ash); border-bottom-color: var(--red); }
+.world-editor__hint { margin: 0 0 .8rem; font-size: .72rem; line-height: 1.8; color: var(--faint); }
+.world-rows { display: flex; flex-direction: column; gap: .65rem; margin-bottom: .8rem; }
+.world-row { position: relative; display: flex; flex-direction: column; gap: .45rem; padding: .75rem .8rem; border: 1px solid var(--line-soft); background: rgba(255, 255, 255, .018); }
+.world-row__top { display: grid; grid-template-columns: 1fr 1.2fr .9fr; gap: .45rem; }
+.world-field { width: 100%; min-width: 0; padding: .55rem .6rem; border: 1px solid var(--line-soft); background: rgba(0, 0, 0, .18); color: var(--bone); font-family: var(--serif); font-size: .76rem; }
+.world-field:focus { outline: none; border-color: var(--red); }
+.world-field--area { resize: vertical; line-height: 1.7; }
+.world-field--select { cursor: pointer; }
+.world-row__del { align-self: flex-end; padding: .1rem 0; border: 0; background: none; color: var(--faint); font-family: var(--serif); font-size: .65rem; cursor: pointer; }
+.world-row__del:hover { color: var(--red); }
+.world-add { margin-top: .2rem; }
+.world-editor__foot { display: flex; justify-content: flex-end; gap: .7rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
+html[data-theme="day"] .world-section { background: rgba(252, 246, 240, .55); }
+html[data-theme="day"] .world-column { background: rgba(252, 246, 240, .7); }
+html[data-theme="day"] .timeline-card { background: #fbf4ee; }
+html[data-theme="day"] .timeline-node--clara .timeline-card { border-color: rgba(90, 60, 55, .35); }
+html[data-theme="day"] .timeline-node--clara .timeline-card__branch { color: #6d5550; }
+html[data-theme="day"] .timeline-node--clara::before { background: rgba(80, 50, 45, .45); }
+html[data-theme="day"] .timeline-node--clara .timeline-dot { background: #fff; box-shadow: 0 0 0 4px rgba(80, 50, 45, .12), 0 0 12px rgba(80, 50, 45, .35); }
+html[data-theme="day"] .world-field { background: #fbf5ee; }
+@media (max-width: 760px) {
+  .world-head { flex-direction: column; align-items: flex-start; }
+  .world-grid { grid-template-columns: 1fr; }
+  .world-timeline__head { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .world-row__top { grid-template-columns: 1fr 1fr; }
+  .world-row__top .world-field--select { grid-column: 1 / -1; }
+}
+/* 英文导航较长时避免挤坏右上角按钮 */
+.nav__actions { flex-shrink: 0; }
+.nav__ghost, .nav__btn { white-space: nowrap; }
+@media (max-width: 1280px) {
+  .nav__links { gap: .95rem; }
+  .nav__links a { font-size: .59rem; letter-spacing: .12em; }
+  .nav__ghost { padding-inline: .45rem; font-size: .62rem; }
+}
+@media (max-width: 1080px) {
+  .nav__links { gap: .65rem; }
+  .nav__links a { font-size: .54rem; letter-spacing: .09em; }
+  .nav__ghost { padding-inline: .3rem; }
+}
 </style>
 <script>
 try {
@@ -4885,6 +4977,17 @@ try {
           <button type="button" class="btn btn--fill btn--sm" data-add="lore">＋ 新增设定</button>
         </div>
       </header>
+      <section class="world-section reveal">
+        <div class="world-head">
+          <div>
+            <p class="page__eyebrow">WORLDVIEW</p>
+            <h2 class="world-title">世界观</h2>
+            <p class="world-desc">人物、地点，以及两条最终交汇的时间线。</p>
+          </div>
+          <button type="button" class="btn btn--line btn--sm" data-world-edit>编辑世界观</button>
+        </div>
+        <div id="worldView"></div>
+      </section>
       <div id="list-lore" class="record-list lore-list"></div>
     </div>
   </section>
@@ -5013,6 +5116,40 @@ try {
     <p class="footer__copy">© MMXXVI Sylcla · 纯宝与秦彻的私人档案<br><span>双文案开屏取材自莫比乌斯环 · 内容皆为虚构</span></p>
   </div>
 </footer>
+
+<!-- ══════════════════ 世界观编辑 ══════════════════ -->
+<div id="worldEditor" class="modal" hidden>
+  <div class="modal__backdrop" data-close-world></div>
+  <div class="modal__panel world-editor" role="dialog" aria-modal="true" aria-labelledby="worldEditorTitle">
+    <button class="reader__close" type="button" aria-label="关闭" data-close-world>
+      <span></span><span></span>
+    </button>
+    <p class="reader__kicker">WORLDVIEW</p>
+    <h2 id="worldEditorTitle" class="world-editor__title">编辑世界观</h2>
+    <div class="world-tabs" role="tablist">
+      <button type="button" class="world-tab is-active" data-world-tab="characters" role="tab">人物</button>
+      <button type="button" class="world-tab" data-world-tab="locations" role="tab">地点</button>
+      <button type="button" class="world-tab" data-world-tab="timeline" role="tab">双人时间轴</button>
+    </div>
+    <div class="world-pane" data-world-pane="characters">
+      <div id="worldCharacters" class="world-rows"></div>
+      <button type="button" class="btn btn--line btn--sm world-add" data-world-add="characters">＋ 添加人物</button>
+    </div>
+    <div class="world-pane" data-world-pane="locations" hidden>
+      <div id="worldLocations" class="world-rows"></div>
+      <button type="button" class="btn btn--line btn--sm world-add" data-world-add="locations">＋ 添加地点</button>
+    </div>
+    <div class="world-pane" data-world-pane="timeline" hidden>
+      <p class="world-editor__hint">两个人共用一条轴：纯宝在上方，秦彻在下方。横向节点可自由增删。</p>
+      <div id="worldTimeline" class="world-rows"></div>
+      <button type="button" class="btn btn--line btn--sm world-add" data-world-add="timeline">＋ 添加节点</button>
+    </div>
+    <div class="world-editor__foot">
+      <button type="button" class="btn btn--line btn--sm" data-close-world>取消</button>
+      <button id="worldSave" type="button" class="btn btn--fill btn--sm">保存世界观</button>
+    </div>
+  </div>
+</div>
 
 <!-- ══════════════════ 新建 / 编辑 ══════════════════ -->
 <div id="composer" class="modal" hidden>
@@ -5657,8 +5794,29 @@ window.SYLCLA = (function () {
 
   /* ══════════════════ 存储 ══════════════════ */
 
+  function blankWorld() {
+    return { characters: [], locations: [], timeline: [] };
+  }
+
+  function normalizeWorld(value) {
+    const src = value && typeof value === 'object' ? value : {};
+    const clean = (list) => (Array.isArray(list) ? list : []).map((item) => ({
+      id: item && item.id ? String(item.id) : uid('w'),
+      name: String(item && item.name || ''),
+      intro: String(item && item.intro || '')
+    })).filter((item) => item.name || item.intro);
+    const timeline = (Array.isArray(src.timeline) ? src.timeline : []).map((item) => ({
+      id: item && item.id ? String(item.id) : uid('t'),
+      date: String(item && item.date || ''),
+      title: String(item && item.title || ''),
+      desc: String(item && item.desc || ''),
+      branch: item && item.branch === 'sylus' ? 'sylus' : 'clara'
+    })).filter((item) => item.date || item.title || item.desc);
+    return { characters: clean(src.characters), locations: clean(src.locations), timeline };
+  }
+
   function blankData() {
-    return { dossiers: [], lore: [], daily: [], mail: [], space: [], calls: [], whispers: [], anniversary: [] };
+    return { dossiers: [], lore: [], daily: [], mail: [], space: [], calls: [], whispers: [], anniversary: [], world: blankWorld() };
   }
 
   function defaultDossiers() {
@@ -5701,6 +5859,7 @@ window.SYLCLA = (function () {
       if (Array.isArray(parsed[key])) data[key] = parsed[key];
     });
     data.anniversary = Array.isArray(parsed.anniversary) ? parsed.anniversary : [];
+    data.world = normalizeWorld(parsed.world);
     data.calls = data.calls.map((c) => (c && c.direction === '聊天' ? Object.assign({}, c, { direction: '拨出' }) : c));
 
     return data;
@@ -6533,6 +6692,209 @@ window.SYLCLA = (function () {
     其他: 'NOTE'
   };
 
+  function worldData() {
+    return normalizeWorld(state.data.world);
+  }
+
+  function renderWorld() {
+    const box = $('#worldView');
+    if (!box) return;
+    box.innerHTML = '';
+    const world = worldData();
+    const hasAnything = world.characters.length || world.locations.length || world.timeline.length;
+    if (!hasAnything) {
+      const empty = el('div', 'world-empty');
+      empty.appendChild(el('p', 'world-empty__en', 'THE WORLD IS STILL FORMING'));
+      empty.appendChild(el('p', 'world-empty__text', '人物、地点和时间线都还没有写下。在编辑模式里打开世界观编辑，从第一条开始。'));
+      box.appendChild(empty);
+      return;
+    }
+
+    if (world.characters.length || world.locations.length) {
+      const grid = el('div', 'world-grid');
+      const column = (title, en, list, kind) => {
+        const section = el('section', 'world-column');
+        const head = el('div', 'world-column__head');
+        head.appendChild(el('span', 'world-column__en', en));
+        head.appendChild(el('h3', 'world-column__title', title));
+        section.appendChild(head);
+        if (!list.length) {
+          section.appendChild(el('p', 'world-column__empty', '还没有内容'));
+        } else {
+          list.forEach((item) => {
+            const card = el('article', 'world-card');
+            card.appendChild(el('p', 'world-card__kind', kind));
+            card.appendChild(el('h4', 'world-card__name', item.name || '未命名'));
+            if (item.intro) card.appendChild(el('p', 'world-card__intro', item.intro));
+            section.appendChild(card);
+          });
+        }
+        return section;
+      };
+      grid.append(
+        column('人物', 'CHARACTERS', world.characters, 'PERSON'),
+        column('地点', 'LOCATIONS', world.locations, 'PLACE')
+      );
+      box.appendChild(grid);
+    }
+
+    if (world.timeline.length) {
+      const section = el('section', 'world-timeline');
+      const head = el('div', 'world-timeline__head');
+      const titleWrap = el('div', '');
+      titleWrap.appendChild(el('p', 'world-column__en', 'DUAL TIMELINE'));
+      titleWrap.appendChild(el('h3', 'world-column__title', '双人时间轴'));
+      head.appendChild(titleWrap);
+      const legend = el('div', 'timeline-legend');
+      legend.appendChild(el('span', 'timeline-legend__item timeline-legend__item--clara', '纯宝'));
+      legend.appendChild(el('span', 'timeline-legend__item timeline-legend__item--sylus', '秦彻'));
+      head.appendChild(legend);
+      section.appendChild(head);
+
+      const scroll = el('div', 'world-timeline__scroll');
+      const track = el('div', 'world-timeline__track');
+      track.appendChild(el('i', 'world-timeline__axis'));
+      world.timeline.forEach((node) => {
+        const branch = node.branch === 'sylus' ? 'sylus' : 'clara';
+        const item = el('div', `timeline-node timeline-node--${branch}`);
+        const card = el('div', 'timeline-card');
+        card.appendChild(el('p', 'timeline-card__date', node.date || '—'));
+        if (node.title) card.appendChild(el('h4', 'timeline-card__title', node.title));
+        if (node.desc) card.appendChild(el('p', 'timeline-card__desc', node.desc));
+        card.appendChild(el('span', 'timeline-card__branch', branch === 'clara' ? '纯宝' : '秦彻'));
+        item.appendChild(card);
+        item.appendChild(el('i', 'timeline-dot'));
+        track.appendChild(item);
+      });
+      scroll.appendChild(track);
+      section.appendChild(scroll);
+      box.appendChild(section);
+    }
+  }
+
+  function worldRow(kind, item) {
+    const row = el('div', 'world-row');
+    row.dataset.id = item.id || uid(kind === 'timeline' ? 't' : 'w');
+    const mkInput = (field, placeholder, value) => {
+      const input = document.createElement('input');
+      input.className = 'world-field';
+      input.type = 'text';
+      input.dataset.field = field;
+      input.placeholder = placeholder;
+      input.value = value || '';
+      return input;
+    };
+    if (kind === 'timeline') {
+      const top = el('div', 'world-row__top');
+      top.appendChild(mkInput('date', '时间 / 2024.07.15', item.date));
+      top.appendChild(mkInput('title', '节点标题', item.title));
+      const branch = document.createElement('select');
+      branch.className = 'world-field world-field--select';
+      branch.dataset.field = 'branch';
+      branch.innerHTML = '<option value="clara">纯宝 · 白色</option><option value="sylus">秦彻 · 红色</option>';
+      branch.value = item.branch === 'sylus' ? 'sylus' : 'clara';
+      top.appendChild(branch);
+      row.appendChild(top);
+      const desc = document.createElement('textarea');
+      desc.className = 'world-field world-field--area';
+      desc.dataset.field = 'desc';
+      desc.rows = 2;
+      desc.placeholder = '这个节点发生了什么';
+      desc.value = item.desc || '';
+      row.appendChild(desc);
+    } else {
+      row.appendChild(mkInput('name', kind === 'locations' ? '地点名称' : '人物名称', item.name));
+      const intro = document.createElement('textarea');
+      intro.className = 'world-field world-field--area';
+      intro.dataset.field = 'intro';
+      intro.rows = 2;
+      intro.placeholder = kind === 'locations' ? '地点介绍' : '人物介绍';
+      intro.value = item.intro || '';
+      row.appendChild(intro);
+    }
+    const del = el('button', 'world-row__del', '删除');
+    del.type = 'button';
+    del.dataset.worldDel = '1';
+    row.appendChild(del);
+    return row;
+  }
+
+  function fillWorldEditor() {
+    const world = normalizeWorld(state.data.world);
+    const chars = $('#worldCharacters');
+    const places = $('#worldLocations');
+    const timeline = $('#worldTimeline');
+    if (!chars || !places || !timeline) return;
+    chars.innerHTML = '';
+    places.innerHTML = '';
+    timeline.innerHTML = '';
+    world.characters.forEach((item) => chars.appendChild(worldRow('characters', item)));
+    world.locations.forEach((item) => places.appendChild(worldRow('locations', item)));
+    world.timeline.forEach((item) => timeline.appendChild(worldRow('timeline', item)));
+  }
+
+  function openWorldEditor() {
+    if (!state.admin) { requireAdmin(openWorldEditor); return; }
+    fillWorldEditor();
+    switchWorldTab('characters');
+    const modal = $('#worldEditor');
+    if (modal) { modal.hidden = false; lockScroll(); }
+  }
+
+  function closeWorldEditor() {
+    const modal = $('#worldEditor');
+    if (modal) modal.hidden = true;
+    unlockScroll();
+  }
+
+  function switchWorldTab(tab) {
+    document.querySelectorAll('[data-world-tab]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.worldTab === tab);
+    });
+    document.querySelectorAll('[data-world-pane]').forEach((pane) => {
+      pane.hidden = pane.dataset.worldPane !== tab;
+    });
+  }
+
+  function addWorldRow(kind) {
+    const map = { characters: '#worldCharacters', locations: '#worldLocations', timeline: '#worldTimeline' };
+    const box = $(map[kind]);
+    if (!box) return;
+    const row = worldRow(kind, {});
+    box.appendChild(row);
+    const field = row.querySelector('input, textarea');
+    if (field) field.focus();
+  }
+
+  function saveWorldEditor() {
+    const read = (selector, kind) => Array.from(document.querySelectorAll(`${selector} .world-row`)).map((row) => {
+      const get = (field) => row.querySelector(`[data-field="${field}"]`);
+      if (kind === 'timeline') {
+        return {
+          id: row.dataset.id,
+          date: (get('date')?.value || '').trim(),
+          title: (get('title')?.value || '').trim(),
+          desc: (get('desc')?.value || '').trim(),
+          branch: get('branch')?.value === 'sylus' ? 'sylus' : 'clara'
+        };
+      }
+      return {
+        id: row.dataset.id,
+        name: (get('name')?.value || '').trim(),
+        intro: (get('intro')?.value || '').trim()
+      };
+    }).filter((item) => kind === 'timeline' ? (item.date || item.title || item.desc) : (item.name || item.intro));
+    state.data.world = normalizeWorld({
+      characters: read('#worldCharacters', 'character'),
+      locations: read('#worldLocations', 'location'),
+      timeline: read('#worldTimeline', 'timeline')
+    });
+    persist();
+    renderWorld();
+    closeWorldEditor();
+    toast('世界观已保存');
+  }
+
   function renderLore() {
     const box = $('#list-lore');
     if (!box) return;
@@ -6931,6 +7293,7 @@ window.SYLCLA = (function () {
     renderCounts();
     renderDossiers();
     renderLore();
+    renderWorld();
     renderDaily();
     renderMail();
     renderSpace();
@@ -8853,6 +9216,28 @@ window.SYLCLA = (function () {
         } else {
           openGate();
         }
+      });
+    }
+
+    document.querySelectorAll('[data-world-edit]').forEach((btn) => {
+      btn.addEventListener('click', openWorldEditor);
+    });
+    document.querySelectorAll('[data-close-world]').forEach((btn) => {
+      btn.addEventListener('click', closeWorldEditor);
+    });
+    document.querySelectorAll('[data-world-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchWorldTab(btn.dataset.worldTab));
+    });
+    document.querySelectorAll('[data-world-add]').forEach((btn) => {
+      btn.addEventListener('click', () => addWorldRow(btn.dataset.worldAdd));
+    });
+    const worldSave = $('#worldSave');
+    if (worldSave) worldSave.addEventListener('click', saveWorldEditor);
+    const worldEditor = $('#worldEditor');
+    if (worldEditor) {
+      worldEditor.addEventListener('click', (e) => {
+        const del = e.target.closest('[data-world-del]');
+        if (del) del.closest('.world-row')?.remove();
       });
     }
 
