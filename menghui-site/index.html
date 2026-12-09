@@ -4670,6 +4670,23 @@ html[data-theme="day"] .world-field { background: #fbf5ee; }
   .nav__links a { font-size: .54rem; letter-spacing: .09em; }
   .nav__ghost { padding-inline: .3rem; }
 }
+/* 设定编辑弹窗里的世界观子模块 */
+.composer-world { grid-column: 1 / -1; width: 100%; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line-soft); }
+.composer-world__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.composer-world__head .field__label { display: flex; align-items: baseline; gap: .4rem; margin: 0; }
+.composer-world__desc { margin: .25rem 0 .9rem; font-size: .7rem; line-height: 1.8; color: var(--faint); }
+.composer-world .world-tabs { margin-top: .2rem; }
+.composer-world .world-rows { max-height: 300px; overflow-y: auto; padding-right: .2rem; }
+.lore-world { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line-soft); }
+.lore-world .world-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.lore-world .world-column { padding: .9rem 1rem; }
+.lore-world .world-timeline { margin-top: 1rem; }
+.lore-world .world-timeline__track { min-height: 340px; }
+@media (max-width: 760px) {
+  .composer-world .world-row__top { grid-template-columns: 1fr 1fr; }
+  .composer-world .world-row__top .world-field--select { grid-column: 1 / -1; }
+  .lore-world .world-grid { grid-template-columns: 1fr; }
+}
 </style>
 <script>
 try {
@@ -4977,17 +4994,6 @@ try {
           <button type="button" class="btn btn--fill btn--sm" data-add="lore">＋ 新增设定</button>
         </div>
       </header>
-      <section class="world-section reveal">
-        <div class="world-head">
-          <div>
-            <p class="page__eyebrow">WORLDVIEW</p>
-            <h2 class="world-title">世界观</h2>
-            <p class="world-desc">人物、地点，以及两条最终交汇的时间线。</p>
-          </div>
-          <button type="button" class="btn btn--line btn--sm" data-world-edit>编辑世界观</button>
-        </div>
-        <div id="worldView"></div>
-      </section>
       <div id="list-lore" class="record-list lore-list"></div>
     </div>
   </section>
@@ -6696,11 +6702,10 @@ window.SYLCLA = (function () {
     return normalizeWorld(state.data.world);
   }
 
-  function renderWorld() {
-    const box = $('#worldView');
+  function renderWorld(box, worldValue) {
     if (!box) return;
     box.innerHTML = '';
-    const world = worldData();
+    const world = normalizeWorld(worldValue || state.data.world);
     const hasAnything = world.characters.length || world.locations.length || world.timeline.length;
     if (!hasAnything) {
       const empty = el('div', 'world-empty');
@@ -6945,6 +6950,12 @@ window.SYLCLA = (function () {
       }
 
       main.appendChild(el('p', 'record__excerpt', item.body || ''));
+      const itemWorld = normalizeWorld(item.world);
+      if (itemWorld.characters.length || itemWorld.locations.length || itemWorld.timeline.length) {
+        const worldBox = el('div', 'lore-world');
+        renderWorld(worldBox, item.world);
+        main.appendChild(worldBox);
+      }
 
       const actions = el('div', 'record__actions');
       if (state.admin) {
@@ -7293,7 +7304,6 @@ window.SYLCLA = (function () {
     renderCounts();
     renderDossiers();
     renderLore();
-    renderWorld();
     renderDaily();
     renderMail();
     renderSpace();
@@ -7337,6 +7347,95 @@ window.SYLCLA = (function () {
 
   const composer = $('#composer');
 
+  function composerWorldSection(rec) {
+    const section = el('section', 'composer-world');
+    section.id = 'composerWorld';
+    section.innerHTML = `
+      <div class="composer-world__head">
+        <div>
+          <p class="field__label">世界观子模块 <em>WORLD MODULES</em></p>
+          <p class="composer-world__desc">人物、地点和双人时间轴会跟随这篇设定一起保存。</p>
+        </div>
+      </div>
+      <div class="world-tabs" role="tablist">
+        <button type="button" class="world-tab is-active" data-cw-tab="characters">人物</button>
+        <button type="button" class="world-tab" data-cw-tab="locations">地点</button>
+        <button type="button" class="world-tab" data-cw-tab="timeline">双人时间轴</button>
+      </div>
+      <div data-cw-pane="characters">
+        <div class="world-rows" data-cw-list="characters"></div>
+        <button type="button" class="btn btn--line btn--sm world-add" data-cw-add="characters">＋ 添加人物</button>
+      </div>
+      <div data-cw-pane="locations" hidden>
+        <div class="world-rows" data-cw-list="locations"></div>
+        <button type="button" class="btn btn--line btn--sm world-add" data-cw-add="locations">＋ 添加地点</button>
+      </div>
+      <div data-cw-pane="timeline" hidden>
+        <p class="world-editor__hint">两个人共用一条轴：纯宝在上方，秦彻在下方。横向节点可自由增删。</p>
+        <div class="world-rows" data-cw-list="timeline"></div>
+        <button type="button" class="btn btn--line btn--sm world-add" data-cw-add="timeline">＋ 添加节点</button>
+      </div>`;
+    const world = normalizeWorld(rec && rec.world);
+    const fill = (kind) => {
+      const box = section.querySelector(`[data-cw-list="${kind}"]`);
+      if (!box) return;
+      box.innerHTML = '';
+      (world[kind] || []).forEach((item) => box.appendChild(worldRow(kind, item)));
+    };
+    ['characters', 'locations', 'timeline'].forEach(fill);
+    section.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-cw-tab]');
+      if (tab) {
+        section.querySelectorAll('[data-cw-tab]').forEach((btn) => btn.classList.toggle('is-active', btn === tab));
+        section.querySelectorAll('[data-cw-pane]').forEach((pane) => {
+          pane.hidden = pane.dataset.cwPane !== tab.dataset.cwTab;
+        });
+        return;
+      }
+      const add = e.target.closest('[data-cw-add]');
+      if (add) {
+        const kind = add.dataset.cwAdd;
+        const box = section.querySelector(`[data-cw-list="${kind}"]`);
+        if (box) {
+          const row = worldRow(kind, {});
+          box.appendChild(row);
+          row.querySelector('input, textarea')?.focus();
+        }
+        return;
+      }
+      const del = e.target.closest('[data-world-del]');
+      if (del) del.closest('.world-row')?.remove();
+    });
+    return section;
+  }
+
+  function readComposerWorld() {
+    const section = $('#composerWorld');
+    if (!section) return normalizeWorld(null);
+    const read = (kind) => Array.from(section.querySelectorAll(`[data-cw-list="${kind}"] .world-row`)).map((row) => {
+      const get = (field) => row.querySelector(`[data-field="${field}"]`);
+      if (kind === 'timeline') {
+        return {
+          id: row.dataset.id,
+          date: (get('date')?.value || '').trim(),
+          title: (get('title')?.value || '').trim(),
+          desc: (get('desc')?.value || '').trim(),
+          branch: get('branch')?.value === 'sylus' ? 'sylus' : 'clara'
+        };
+      }
+      return {
+        id: row.dataset.id,
+        name: (get('name')?.value || '').trim(),
+        intro: (get('intro')?.value || '').trim()
+      };
+    });
+    return normalizeWorld({
+      characters: read('characters').filter((x) => x.name || x.intro),
+      locations: read('locations').filter((x) => x.name || x.intro),
+      timeline: read('timeline').filter((x) => x.date || x.title || x.desc)
+    });
+  }
+
   function openComposer(moduleId, editId) {
     if (!state.admin) {
       requireAdmin(() => openComposer(moduleId, editId));
@@ -7363,6 +7462,13 @@ window.SYLCLA = (function () {
       }
       fields.appendChild(buildField(f, value));
     });
+    if (moduleId === 'lore') {
+      const worldSection = composerWorldSection(rec);
+      const kindField = fields.querySelector('[data-field="kind"]');
+      const anchor = kindField ? kindField.closest('.field') : null;
+      if (anchor && anchor.nextSibling) fields.insertBefore(worldSection, anchor.nextSibling);
+      else fields.appendChild(worldSection);
+    }
     const pub = $('#composerPublic');
     if (pub) pub.checked = !rec || rec.isPublic !== false;
     const ownerWrap = $('#composerOwnerWrap');
@@ -7717,6 +7823,8 @@ window.SYLCLA = (function () {
       record = Object.assign({ id: editingId }, values);
     } else if (moduleId === 'lore') {
       record = Object.assign({ id: editingId || uid('l') }, values);
+      const world = readComposerWorld();
+      record.world = world;
     } else {
       record = Object.assign({ id: editingId || uid('e') }, values);
       if (!record.date) record.date = todayISO();
